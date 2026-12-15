@@ -17,7 +17,7 @@
 
 ## Overview
 
-Python Prep is a learning experience built around short lessons, hands-on examples, quizzes, and AI-assisted guidance. The curriculum is organized into 30 lessons and the interface includes dedicated learning pages, lesson navigation, and a code playground.
+Python Prep is a learning experience built around short lessons, hands-on examples, quizzes, and AI-assisted guidance. The curriculum is organized into 45 lessons and the interface includes dedicated learning pages, lesson navigation, and a code playground.
 
 **[Open the live demo](https://python-prep.netlify.app/)**
 
