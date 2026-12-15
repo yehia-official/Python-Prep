@@ -13,8 +13,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { CodeRunner } from "./code-runner";
 import dict from '@/locales/en.json';
 
-export function LessonView({ lesson, curriculum }: { lesson: Lesson, curriculum: Curriculum }) {
-  const lessonDict = dict.lesson;
+export function LessonView({
+  lesson,
+  curriculum,
+  lessonDictionary,
+}: {
+  lesson: Lesson;
+  curriculum: Curriculum;
+  lessonDictionary?: typeof dict.lesson;
+}) {
+  const lessonDict = lessonDictionary ?? dict.lesson;
   return (
     <div className="space-y-8">
       <Card className="w-full">
