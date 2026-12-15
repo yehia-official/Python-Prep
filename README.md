@@ -23,7 +23,7 @@ Python Prep is a learning experience built around short lessons, hands-on exampl
 
 ## What is included
 
-- **Structured curriculum:** 30 lessons covering Python fundamentals through more advanced topics.
+- **Structured curriculum:** 45 lessons covering Python fundamentals through more advanced topics.
 - **Interactive quizzes:** knowledge checks alongside the lesson material.
 - **AI code explanations:** send a Python snippet to the Gemini-powered explanation flow for a step-by-step explanation.
 - **Personalized learning feedback:** quiz results are sent to an AI flow that suggests whether to keep the current pace, move faster, or slow down.
@@ -61,9 +61,10 @@ The AI flows are implemented with Google Genkit and the Google AI plugin. The UI
 
 ```
 Python-Prep/
-├── locales/
-│   ├── en.json
-│   └── ar.json
+├── src/
+│   ├── locales/
+│   │   ├── en.json
+│   │   └── ar.json
 ├── docs/
 │   └── blueprint.md
 ├── src/
