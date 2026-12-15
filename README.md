@@ -9,7 +9,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Genkit](https://img.shields.io/badge/AI-Google%20Genkit-4285F4?style=flat-square&logo=google&logoColor=white)](https://genkit.dev/)
 [![License](https://img.shields.io/badge/License-MIT-3DA639?style=flat-square)](./License)
-[![TypeScript Check](https://github.com/yehia-official/Python-Prep/actions/workflows/typecheck.yml/badge.svg)](https://github.com/yehia-official/Python-Prep/actions/workflows/typecheck.yml)
+[![CI](https://github.com/yehia-official/Python-Prep/actions/workflows/typecheck.yml/badge.svg)](https://github.com/yehia-official/Python-Prep/actions/workflows/typecheck.yml)
 
 </div>
 
@@ -29,7 +29,7 @@ Python Prep is a learning experience built around short lessons, hands-on exampl
 - **Personalized learning feedback:** quiz results are sent to an AI flow that suggests whether to keep the current pace, move faster, or slow down.
 - **Code playground:** submit a code snippet and receive an AI-generated output preview.
 
-> **Code playground limitation:** the current `Run Code` server action asks Gemini to generate the expected output. It does not execute Python in a sandboxed interpreter, so its output can be inaccurate and should not be treated as verified program execution.
+> **Code playground limitation:** the current Run Code server action asks Gemini to generate the expected output. It does not execute Python in a sandboxed interpreter, so its output can be inaccurate and should not be treated as verified program execution.
 
 ## How it works
 
@@ -59,12 +59,8 @@ The AI flows are implemented with Google Genkit and the Google AI plugin. The UI
 
 ## Project structure
 
-```
+```text
 Python-Prep/
-├── src/
-│   ├── locales/
-│   │   ├── en.json
-│   │   └── ar.json
 ├── docs/
 │   └── blueprint.md
 ├── src/
@@ -76,11 +72,16 @@ Python-Prep/
 │   ├── app/
 │   │   ├── [lang]/
 │   │   ├── actions.ts
-│   │   └── learn/
+│   │   └── ...
 │   ├── components/
 │   │   └── learn/
-│   └── lib/
-│       └── curriculum.ts
+│   ├── lib/
+│   │   └── curriculum.ts
+│   └── locales/
+│       ├── en.json
+│       └── ar.json
+├── scripts/
+│   └── validate-curriculum.mjs
 ├── .github/
 │   └── workflows/
 │       └── typecheck.yml
@@ -109,21 +110,17 @@ npm ci
 npm run dev
 ```
 
-Then open [http://localhost:9002](http://localhost:9002).
+Then open http://localhost:9002.
 
-### Run the TypeScript check
+### Run the checks
 
 ```bash
+npm run validate:curriculum
 npm run typecheck
-```
-
-GitHub Actions runs the same TypeScript check on pushes to `main` and on pull requests targeting `main`.
-
-### Run a production build
-
-```bash
 npm run build
 ```
+
+GitHub Actions runs the curriculum validator and TypeScript checks on pushes to main and on pull requests targeting main.
 
 The build configuration currently sets Next.js to ignore TypeScript build errors. The separate typecheck command and CI workflow are therefore important; a successful production build alone should not be interpreted as a passing TypeScript check.
 
@@ -137,9 +134,8 @@ Issues and pull requests are welcome. Please keep changes focused, explain the u
 
 ## License
 
-This project is distributed under the MIT License. See [License](./License).
+This project is distributed under the MIT License. See License.
 
 ## Author
 
 Built by [Yehia Mohammed](https://github.com/yehia-official).
-
