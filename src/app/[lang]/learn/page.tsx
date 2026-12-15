@@ -28,16 +28,23 @@ async function LearnPageContent({ lessonId, lang }: { lessonId?: string, lang: L
   return <LessonView lesson={lesson} lessonDictionary={dict.lesson} curriculum={fullCurriculum} />;
 }
 
-export default function LearnPage({
-  params: { lang },
+export default async function LearnPage({
+  params,
   searchParams,
 }: {
-  params: { lang: Locale };
-  searchParams?: { [key: string]: string | string[] | undefined };
+  params: Promise<{ lang: Locale }>;
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const [{ lang }, resolvedSearchParams] = await Promise.all([
+    params,
+    searchParams ?? Promise.resolve(undefined),
+  ]);
+  const lessonParam = resolvedSearchParams?.lesson;
+  const lessonId = Array.isArray(lessonParam) ? lessonParam[0] : lessonParam;
+
   return (
     <Suspense fallback={<LessonSkeleton />}>
-      <LearnPageContent lessonId={searchParams?.lesson as string} lang={lang} />
+      <LearnPageContent lessonId={lessonId} lang={lang} />
     </Suspense>
   );
 }

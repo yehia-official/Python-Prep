@@ -11,7 +11,8 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import LocaleSwitcher from '@/components/locale-switcher';
 
 
-export default async function Home({ params: { lang } }: { params: { lang: Locale } }) {
+export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
+  const { lang } = await params;
   const curriculum = getCurriculum(lang);
   const dict = await getDictionary(lang);
   const homeDict = dict.home;

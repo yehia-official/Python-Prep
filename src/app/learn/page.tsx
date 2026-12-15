@@ -25,14 +25,18 @@ async function LearnPageContent({ lessonId }: { lessonId?: string }) {
   return <LessonView lesson={lesson} curriculum={fullCurriculum} />;
 }
 
-export default function LearnPage({
+export default async function LearnPage({
   searchParams,
 }: {
-  searchParams?: { [key: string]: string | string[] | undefined };
+  searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
+  const resolvedSearchParams = await searchParams;
+  const lessonParam = resolvedSearchParams?.lesson;
+  const lessonId = Array.isArray(lessonParam) ? lessonParam[0] : lessonParam;
+
   return (
     <Suspense fallback={<LessonSkeleton />}>
-      <LearnPageContent lessonId={searchParams?.lesson as string} />
+      <LearnPageContent lessonId={lessonId} />
     </Suspense>
   );
 }

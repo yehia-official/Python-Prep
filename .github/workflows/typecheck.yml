@@ -1,4 +1,4 @@
-name: TypeScript Check
+name: Build and TypeScript checks
 
 on:
   push:
@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  typecheck:
-    name: TypeScript typecheck
+  quality:
+    name: Curriculum, typecheck, and production build
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -20,7 +20,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -31,3 +31,6 @@ jobs:
 
       - name: Run TypeScript checks
         run: npm run typecheck
+
+      - name: Build production application
+        run: npm run build

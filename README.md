@@ -122,7 +122,7 @@ npm run build
 
 GitHub Actions runs the curriculum validator and TypeScript checks on pushes to main and on pull requests targeting main.
 
-The build configuration currently sets Next.js to ignore TypeScript build errors. The separate typecheck command and CI workflow are therefore important; a successful production build alone should not be interpreted as a passing TypeScript check.
+GitHub Actions runs the curriculum validator, an explicit TypeScript check, and a production build. Next.js is configured to fail production builds on TypeScript errors, so these checks must stay green together.
 
 ## AI configuration
 
