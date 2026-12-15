@@ -122,7 +122,7 @@ npm run build
 
 GitHub Actions runs the curriculum validator and TypeScript checks on pushes to main and on pull requests targeting main.
 
-GitHub Actions runs the curriculum validator, an explicit TypeScript check, and a production build. Next.js is configured to fail production builds on TypeScript errors, so these checks must stay green together.
+GitHub Actions runs the curriculum validator, TypeScript checks, and a production build. It then starts the built application and smoke-tests the root, English (`/en`), and Arabic (`/ar`) routes over HTTP. Run `npm run test:smoke` after `npm run build` to repeat the same production-server check locally.
 
 ## AI configuration
 
