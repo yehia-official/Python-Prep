@@ -25,7 +25,7 @@ async function LearnPageContent({ lessonId, lang }: { lessonId?: string, lang: L
   const dict = await getDictionary(lang);
   const fullCurriculum = getCurriculum(lang);
 
-  return <LessonView lesson={lesson} dictionary={dict} lang={lang} curriculum={fullCurriculum} />;
+  return <LessonView lesson={lesson} lessonDictionary={dict.lesson} curriculum={fullCurriculum} />;
 }
 
 export default function LearnPage({

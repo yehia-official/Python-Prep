@@ -1,5 +1,6 @@
-
-import curriculumData from '@/locales/en.json';
+import englishDictionary from '@/locales/en.json';
+import arabicDictionary from '@/locales/ar.json';
+import type { Locale } from '@/i18n.config';
 
 export type Question = {
   question: string;
@@ -23,17 +24,37 @@ export type Curriculum = {
   advanced: Lesson[];
 };
 
-const curriculum: Curriculum = curriculumData.curriculum as Curriculum;
+const englishCurriculum = englishDictionary.curriculum as unknown as Curriculum;
 
-export const getCurriculum = (): Curriculum => {
-  return curriculum;
-}
+// The Arabic source currently stores lessons 1–30 in "beginner" and
+// lessons 31–45 in "intermediate". Normalize it to the same 15/15/15
+// structure used by the English curriculum so both locales share one UI.
+const arabicBeginnerLessons =
+  arabicDictionary.curriculum.beginner as unknown as Lesson[];
+const arabicIntermediateLessons =
+  arabicDictionary.curriculum.intermediate as unknown as Lesson[];
 
-export const getFlatCurriculum = (): Lesson[] => {
-    const curriculum = getCurriculum();
-    const allLessons = [];
-    if (curriculum.beginner) allLessons.push(...curriculum.beginner);
-    if (curriculum.intermediate) allLessons.push(...curriculum.intermediate);
-    if (curriculum.advanced) allLessons.push(...curriculum.advanced);
-    return allLessons;
-}
+const arabicCurriculum: Curriculum = {
+  beginner: arabicBeginnerLessons.slice(0, 15),
+  intermediate: arabicBeginnerLessons.slice(15, 30),
+  advanced: arabicIntermediateLessons,
+};
+
+const curriculums: Record<Locale, Curriculum> = {
+  en: englishCurriculum,
+  ar: arabicCurriculum,
+};
+
+export const getCurriculum = (locale: Locale = 'en'): Curriculum => {
+  return curriculums[locale];
+};
+
+export const getFlatCurriculum = (locale: Locale = 'en'): Lesson[] => {
+  const curriculum = getCurriculum(locale);
+
+  return [
+    ...curriculum.beginner,
+    ...curriculum.intermediate,
+    ...curriculum.advanced,
+  ];
+};

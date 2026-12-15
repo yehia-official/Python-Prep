@@ -14,6 +14,9 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../ui/accordion";
 import { useEffect, useState } from "react";
 import dict from '@/locales/en.json';
+import type { Locale } from '@/i18n.config';
+
+type SidebarDictionary = typeof dict.sidebar;
 
 function getLevelFromLessonId(lessonId: string, curriculum: Curriculum): keyof Curriculum | null {
   for (const level in curriculum) {
@@ -24,10 +27,16 @@ function getLevelFromLessonId(lessonId: string, curriculum: Curriculum): keyof C
   return null;
 }
 
-export function SidebarNav() {
+export function SidebarNav({
+  lang,
+  dictionary: providedDictionary,
+}: {
+  lang?: Locale;
+  dictionary?: SidebarDictionary;
+} = {}) {
   const searchParams = useSearchParams();
-  const curriculum = getCurriculum();
-  const dictionary = dict.sidebar;
+  const curriculum = getCurriculum(lang ?? 'en');
+  const dictionary = providedDictionary ?? dict.sidebar;
   
   const currentLessonId = searchParams.get('lesson') || curriculum.beginner[0]?.id;
   const { completedLessons, progressPercentage, isProgressLoading, totalLessons } = useLessonProgress();
@@ -119,7 +128,7 @@ ${quizContent}
                     return (
                       <li key={lesson.id}>
                         <Link
-                          href={`/learn?lesson=${lesson.id}`}
+                          href={`${lang ? `/${lang}` : ''}/learn?lesson=${lesson.id}`}
                           className={cn(
                             "flex items-center gap-3 p-3 rounded-md text-foreground/70 hover:bg-secondary hover:text-foreground transition-colors text-sm",
                             isActive && "bg-primary/10 text-primary font-semibold"
