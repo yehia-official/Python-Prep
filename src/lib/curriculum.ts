@@ -24,11 +24,28 @@ export type Curriculum = {
   advanced: Lesson[];
 };
 
-export const getCurriculum = (locale: Locale = 'en'): Curriculum => {
-  const source =
-    locale === 'ar' ? arabicDictionary.curriculum : englishDictionary.curriculum;
+const LESSONS_PER_LEVEL = 10;
 
-  return source as unknown as Curriculum;
+function groupLessonsByLevel(lessons: Lesson[]): Curriculum {
+  return {
+    beginner: lessons.slice(0, LESSONS_PER_LEVEL),
+    intermediate: lessons.slice(
+      LESSONS_PER_LEVEL,
+      LESSONS_PER_LEVEL * 2,
+    ),
+    advanced: lessons.slice(LESSONS_PER_LEVEL * 2),
+  };
+}
+
+// The locale files store lessons as one ordered list. Keep the existing
+// three-level UI by grouping the first, second, and final ten lessons.
+const curriculums: Record<Locale, Curriculum> = {
+  en: groupLessonsByLevel(englishDictionary.curriculum as Lesson[]),
+  ar: groupLessonsByLevel(arabicDictionary.curriculum as Lesson[]),
+};
+
+export const getCurriculum = (locale: Locale = 'en'): Curriculum => {
+  return curriculums[locale];
 };
 
 export const getFlatCurriculum = (locale: Locale = 'en'): Lesson[] => {
