@@ -1,5 +1,6 @@
-
-import curriculumData from '@/locales/en.json';
+import englishDictionary from '@/locales/en.json';
+import arabicDictionary from '@/locales/ar.json';
+import type { Locale } from '@/i18n.config';
 
 export type Question = {
   question: string;
@@ -23,17 +24,19 @@ export type Curriculum = {
   advanced: Lesson[];
 };
 
-const curriculum: Curriculum = curriculumData.curriculum as Curriculum;
+export const getCurriculum = (locale: Locale = 'en'): Curriculum => {
+  const source =
+    locale === 'ar' ? arabicDictionary.curriculum : englishDictionary.curriculum;
 
-export const getCurriculum = (): Curriculum => {
-  return curriculum;
-}
+  return source as unknown as Curriculum;
+};
 
-export const getFlatCurriculum = (): Lesson[] => {
-    const curriculum = getCurriculum();
-    const allLessons = [];
-    if (curriculum.beginner) allLessons.push(...curriculum.beginner);
-    if (curriculum.intermediate) allLessons.push(...curriculum.intermediate);
-    if (curriculum.advanced) allLessons.push(...curriculum.advanced);
-    return allLessons;
-}
+export const getFlatCurriculum = (locale: Locale = 'en'): Lesson[] => {
+  const curriculum = getCurriculum(locale);
+
+  return [
+    ...curriculum.beginner,
+    ...curriculum.intermediate,
+    ...curriculum.advanced,
+  ];
+};
