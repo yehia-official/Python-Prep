@@ -34,3 +34,20 @@ jobs:
 
       - name: Build production application
         run: npm run build
+
+      - name: Start production server
+        run: |
+          node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100 > /tmp/python-prep-next.log 2>&1 &
+          echo $! > /tmp/python-prep-next.pid
+
+      - name: Smoke-test production routes
+        run: npm run test:smoke
+        env:
+          SMOKE_TEST_URL: http://127.0.0.1:3100
+
+      - name: Stop production server
+        if: always()
+        run: |
+          if [ -f /tmp/python-prep-next.pid ]; then
+            kill "$(cat /tmp/python-prep-next.pid)" 2>/dev/null || true
+          fi
