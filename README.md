@@ -1,213 +1,144 @@
-
 <div align="center">
-  <img 
-  src="https://github.com/user-attachments/assets/61cb3c12-601a-4dc7-980b-3f94f96bb8a1" 
-  alt="Python Prep Cover Image" 
-  width="100%" 
-  style="border-radius: 12px; max-width: 900px;"
-/>
 
-  <h1>Python Prep: Your Interactive AI-Powered Learning Platform</h1>
-  <p>
-    <strong>A comprehensive, step-by-step guide to mastering Python. Featuring a structured curriculum, interactive quizzes, and AI-powered assistance.</strong>
-  </p>
-  <p>
-    <!-- Placeholder for badges -->
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License">
-    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs Welcome">
-    <img src="https://img.shields.io/github/stars/yehia-mohammed-developer/Python-Prep?style=social" alt="GitHub Stars">
-  </p>
-  <p>
-<a href="https://python-prep.netlify.app/" target="_blank"><strong>View Live Demo »</strong></a>
-  </p>
+# Python Prep
+
+**An interactive Python learning platform with structured lessons, quizzes, and AI-assisted feedback.**
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Python%20Prep-2563EB?style=for-the-badge)](https://python-prep.netlify.app/)
+[![Next.js](https://img.shields.io/badge/Next.js-15.3.3-000000?style=flat-square&logo=nextdotjs)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Genkit](https://img.shields.io/badge/AI-Google%20Genkit-4285F4?style=flat-square&logo=google&logoColor=white)](https://genkit.dev/)
+[![License](https://img.shields.io/badge/License-MIT-3DA639?style=flat-square)](./License)
+[![TypeScript Check](https://github.com/yehia-official/Python-Prep/actions/workflows/typecheck.yml/badge.svg)](https://github.com/yehia-official/Python-Prep/actions/workflows/typecheck.yml)
+
 </div>
 
 ---
 
-## A Note From The Author
+## Overview
 
-This project was designed and developed by **Yehia Mohammed**, a software developer with over a decade of experience in building innovative and robust technological solutions. "Python Prep" is the culmination of years of hands-on software development experience, created with the goal of bridging the gap between theoretical knowledge and practical application in learning the Python language.
+Python Prep is a learning experience built around short lessons, hands-on examples, quizzes, and AI-assisted guidance. The curriculum is organized into 30 lessons and the interface includes dedicated learning pages, lesson navigation, and a code playground.
 
-*<p align="center"><a href="https://www.linkedin.com/in/yehia-mohammed-1518a1222/" target="_blank">Connect with Yehia Mohammed on LinkedIn</a></p>*
+**[Open the live demo](https://python-prep.netlify.app/)**
 
----
+## What is included
 
-## 🎯 Core Philosophy: The "Why"
+- **Structured curriculum:** 30 lessons covering Python fundamentals through more advanced topics.
+- **Interactive quizzes:** knowledge checks alongside the lesson material.
+- **AI code explanations:** send a Python snippet to the Gemini-powered explanation flow for a step-by-step explanation.
+- **Personalized learning feedback:** quiz results are sent to an AI flow that suggests whether to keep the current pace, move faster, or slow down.
+- **Code playground:** submit a code snippet and receive an AI-generated output preview.
 
-Throughout my career, I've mentored many aspiring developers who struggled to transition from learning Python's syntax to building real-world projects. The "tutorial hell" is a real phenomenon. "Python Prep" was engineered to be the bridge that takes a learner from foundational concepts to professional application.
+> **Code playground limitation:** the current `Run Code` server action asks Gemini to generate the expected output. It does not execute Python in a sandboxed interpreter, so its output can be inaccurate and should not be treated as verified program execution.
 
-Our philosophy is built on three pillars:
+## How it works
 
-1.  **Integrated Learning Environment**: Start coding immediately. We eliminated the setup friction by embedding a full Python environment directly in the browser.
-2.  **Practical, Real-World Curriculum**: The lessons are designed to mirror the actual challenges and use cases a developer encounters daily.
-3.  **Intelligent, Contextual Support**: Leveraging cutting-edge AI, the platform provides instant code explanations and adapts to your learning pace, ensuring you truly understand complex concepts.
-
----
-
-## 🔥 Key Features
-
-- **📚 Comprehensive Curriculum**: 30 meticulously crafted lessons divided into three levels (Beginner, Intermediate, Advanced) to take you from zero to hero.
-- **‍💻 Interactive Code Playground**: Experiment with and execute Python code directly in the browser for every lesson, powered by **Pyodide (WebAssembly)**.
-- **✨ AI-Powered Code Explanation**: Don't understand a line of code? Click the "Explain Code" button to get a detailed, line-by-line explanation from our AI assistant.
-- **🌐 Learn in Your Language**: A seamless, intuitive user interface with full support for both English and Arabic (i18n).
-- **🚀 Personalized Learning Pace**: The AI dynamically adjusts the lesson difficulty and flow based on your quiz performance and interaction, creating a truly bespoke learning journey.
-- **✅ Interactive Quizzes**: Solidify your understanding with multiple-choice questions at the end of each lesson to test your knowledge.
-- **🌓 Light & Dark Modes**: Study in comfort, day or night, with theme toggling.
-- **📱 Fully Responsive**: Learn on the go from any device—desktop, tablet, or mobile.
-
----
-
-## 🛠️ Tech Stack & Architectural Decisions
-
-This project was built with modern, scalable, and maintainable technologies. The choice of each component was deliberate, reflecting a senior-level architectural approach.
-
-| Category                | Technology                               | Rationale                                                                                                                                                             |
-| ----------------------- | ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Frontend Framework**  | **Next.js (React)**                      | Chosen for its powerful features like Server-Side Rendering (SSR) and Static Site Generation (SSG), file-based routing, and image optimization for a fast user experience. |
-| **Language**            | **TypeScript**                           | Essential for building a large-scale application. It ensures type safety, improves developer experience through autocompletion, and makes the codebase more robust.      |
-| **Styling**             | **Tailwind CSS**                         | A utility-first CSS framework that allows for rapid UI development without leaving the HTML. Paired with `shadcn/ui` for beautiful, accessible components.             |
-| **In-Browser Python**   | **Pyodide (WebAssembly)**                | The core of our interactive experience. It runs the full CPython interpreter in the browser, enabling code execution without any server-side overhead.               |
-| **AI & Generative UI**  | **Google AI (Gemini) via Genkit**        | Gemini provides the intelligence for our "Code Explanation" and "Personalized Pacing" features. Genkit streamlines the development and deployment of these AI flows.    |
-| **Internationalization**| **`next-intl`**                          | Provides a clean and robust solution for i18n in Next.js, allowing for easy management of translations and locale-aware routing.                                     |
-| **Deployment**          | **Firebase Hosting**                     | Offers a global CDN, SSL by default, and seamless integration with the Google Cloud ecosystem, ensuring fast, secure, and reliable delivery of the application.         |
-| **State Management**    | **React Hooks & Context API**            | For managing local and global state in a clean, declarative way without the need for external libraries for most use cases.                                           |
-
----
-
-## 📚 Curriculum Sneak Peek
-
-Here’s a glimpse into the practical knowledge you will gain.
-
-### Lesson: Data Structures - Lists vs. Tuples
-
-> To store a collection of items, you often need a sequence data type. The most common in Python is the **list**. A list is an ordered, **mutable** collection of items. This mutability means you can change its contents after creation. Lists are defined with `[]`.
->
-> A **tuple** is another ordered collection, but it is **immutable**. Once a tuple is created, you cannot add, remove, or change its elements. Tuples are defined with `()`. You might use a tuple for data that shouldn't change, like `(x, y)` coordinates.
-
-```python
-# A mutable list
-fruits = ["apple", "banana", "cherry"]
-fruits.append("orange") # This is allowed
-print(f"My fruits are: {fruits}")
-
-# An immutable tuple
-point = (10, 20)
-# point[0] = 15 # This would raise a TypeError!
-print(f"My coordinate point is: {point}")
+```text
+Lesson content
+     |
+     +--> Code example --> AI-assisted output preview
+     |
+     +--> Quiz answers --> Gemini feedback --> Pacing suggestion
+     |
+     +--> Ask for help --> Gemini explanation --> Step-by-step guidance
 ```
 
-### Lesson: Advanced Topics - Generator Expressions
+The AI flows are implemented with Google Genkit and the Google AI plugin. The UI uses the Next.js App Router and React components.
 
-> Generator expressions offer a memory-efficient way to create iterators. Unlike list comprehensions, which create the entire list in memory at once, generators produce items one by one as they are needed. This is known as lazy evaluation.
->
-> This makes generator expressions ideal when you are iterating over the results only once, especially with very large datasets. You get the benefit of lazy evaluation without having to write a full generator function.
+## Technology
 
-```python
-import sys
+| Area | Technology |
+| --- | --- |
+| Application | Next.js 15, React 18 |
+| Language | TypeScript |
+| Styling and UI | Tailwind CSS, Radix UI-based components |
+| AI orchestration | Google Genkit |
+| Model provider | Google AI / Gemini |
+| Validation | Zod |
+| Development checks | TypeScript compiler |
 
-# List comprehension (creates a full list in memory)
-list_comp = [i for i in range(1000)]
-
-# Generator expression (creates a generator object, uses very little memory)
-gen_exp = (i for i in range(1000))
-
-print("Memory Usage:")
-print(f"List Comprehension: {sys.getsizeof(list_comp)} bytes")
-print(f"Generator Expression: {sys.getsizeof(gen_exp)} bytes")
-
-# We can still iterate over the generator expression
-sum_of_squares = sum(x*x for x in range(10))
-print(f"\nSum of squares from generator: {sum_of_squares}")
-```
-
----
-
-## 🤖 AI-Powered Features Deep Dive
-
-Our integration with the **Google Gemini** model is what makes the learning experience truly unique. We use two primary AI flows managed by **Genkit**:
-
-1.  **`explain-code`**: When a user submits a piece of Python code, this flow receives it, analyzes it for syntax and logic, and returns a detailed, step-by-step explanation of what the code does, its purpose, and the role of each component. This turns confusing code into a learning opportunity.
-
-2.  **`personalize-lesson-pacing`**: After a user completes a quiz, their answers are sent to this flow. The AI assesses their performance to identify areas of weakness or strength. Based on this analysis, it can recommend that the user review the current lesson, move on to the next, or even revisit a prerequisite topic, ensuring a solid foundation before advancing.
-
----
-
-## 📁 Project Structure
-
-The project follows a standard Next.js `app` directory structure, organized for scalability and clarity.
+## Project structure
 
 ```
-/
-├── public/                 # Static assets (images, fonts)
+Python-Prep/
+├── locales/
+│   ├── en.json
+│   └── ar.json
+├── docs/
+│   └── blueprint.md
 ├── src/
-│   ├── ai/                 # Genkit AI flows (e.g., explain-code)
-│   ├── app/                # Next.js App Router
-│   │   ├── [lang]/         # Locale-based routes
-│   │   │   ├── learn/      # Main learning interface layout and pages
-│   │   │   └── page.tsx    # Home page
-│   │   └── layout.tsx      # Root layout
-│   ├── components/         # Reusable React components (UI, layout)
-│   ├── hooks/              # Custom React hooks
-│   ├── lib/                # Helper functions, curriculum data, utils
-│   └── locales/            # i18n translation files (en.json, ar.json)
-├── next.config.ts          # Next.js configuration
-├── package.json            # Project dependencies and scripts
-└── tsconfig.json           # TypeScript configuration
+│   ├── ai/
+│   │   └── flows/
+│   │       ├── explain-code.ts
+│   │       ├── personalize-lesson-pacing.ts
+│   │       └── run-python-code.ts
+│   ├── app/
+│   │   ├── [lang]/
+│   │   ├── actions.ts
+│   │   └── learn/
+│   ├── components/
+│   │   └── learn/
+│   └── lib/
+│       └── curriculum.ts
+├── .github/
+│   └── workflows/
+│       └── typecheck.yml
+├── package.json
+└── tsconfig.json
 ```
 
----
+## Run locally
 
-## 🏁 Getting Started
+### Requirements
 
-To get a local copy up and running, follow these simple steps.
+- Node.js 20
+- npm
 
-### Prerequisites
+### Install
 
-- Node.js (v18 or later)
-- npm or yarn
+```bash
+git clone https://github.com/yehia-official/Python-Prep.git
+cd Python-Prep
+npm ci
+```
 
-### Installation
+### Start the development server
 
-1.  **Clone the repository:**
-    ```sh
-    git clone https://github.com/yehia-mohammed-developer/Python-Prep.git
-    ```
-2.  **Navigate to the project directory:**
-    ```sh
-    cd Python-Prep
-    ```
-3.  **Install dependencies:**
-    ```sh
-    npm install
-    ```
-4.  **Run the development server:**
-    ```sh
-    npm run dev
-    ```
-5.  Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm run dev
+```
 
----
+Then open [http://localhost:9002](http://localhost:9002).
 
-## 🤝 Contributing
+### Run the TypeScript check
 
-Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+```bash
+npm run typecheck
+```
 
-If you have a suggestion that would make this better, please fork the repo and create a pull request. You can also simply open an issue with the tag "enhancement".
+GitHub Actions runs the same TypeScript check on pushes to `main` and on pull requests targeting `main`.
 
-1.  Fork the Project
-2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
-3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
-4.  Push to the Branch (`git push origin feature/AmazingFeature`)
-5.  Open a Pull Request
+### Run a production build
 
----
+```bash
+npm run build
+```
 
-## 📄 License
+The build configuration currently sets Next.js to ignore TypeScript build errors. The separate typecheck command and CI workflow are therefore important; a successful production build alone should not be interpreted as a passing TypeScript check.
 
-Distributed under the MIT License. See `LICENSE` for more information.
+## AI configuration
 
----
+The AI flows use Google Genkit with the Google AI plugin. Configure the Google AI credentials required by Genkit in your local environment before using AI-powered features. Do not commit API keys or other secrets to the repository.
 
-<p align="center">
-  <em>Developed with ❤️ by <a href="https://www.linkedin.com/in/yehia-mohammed-1518a1222/" target="_blank">Yehia Mohammed</a></em>
-</p>
+## Contributing
+
+Issues and pull requests are welcome. Please keep changes focused, explain the user-facing impact, and include verification steps for behavior changes.
+
+## License
+
+This project is distributed under the MIT License. See [License](./License).
+
+## Author
+
+Built by [Yehia Mohammed](https://github.com/yehia-official).
+
