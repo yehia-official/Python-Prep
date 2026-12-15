@@ -81,7 +81,8 @@ Python-Prep/
 │       ├── en.json
 │       └── ar.json
 ├── scripts/
-│   └── validate-curriculum.mjs
+│   ├── validate-curriculum.mjs
+│   └── smoke-test.mjs
 ├── .github/
 │   └── workflows/
 │       └── typecheck.yml
