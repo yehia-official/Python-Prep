@@ -6,13 +6,16 @@ import Link from 'next/link';
 import { Check, Code, TrendingUp, Users } from 'lucide-react';
 import { getCurriculum } from '@/lib/curriculum';
 import { getDictionary } from '@/lib/dictionaries';
-import { Locale } from '@/i18n.config';
+import { isLocale } from '@/i18n.config';
+import { notFound } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
 import LocaleSwitcher from '@/components/locale-switcher';
 
 
-export default async function Home({ params }: { params: Promise<{ lang: Locale }> }) {
-  const { lang } = await params;
+export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang: routeLang } = await params;
+  if (!isLocale(routeLang)) notFound();
+  const lang = routeLang;
   const curriculum = getCurriculum(lang);
   const dict = await getDictionary(lang);
   const homeDict = dict.home;
