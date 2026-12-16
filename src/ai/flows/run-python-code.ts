@@ -9,9 +9,12 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {getCodeInputError} from '@/lib/ai-input-validation.mjs';
 
 const RunPythonCodeInputSchema = z.object({
-  code: z.string().describe('The Python code to execute.'),
+  code: z.string().refine((value) => getCodeInputError(value) === null, {
+    message: 'Code must be non-empty and no longer than the configured limit.',
+  }).describe('The Python code to execute.'),
 });
 export type RunPythonCodeInput = z.infer<typeof RunPythonCodeInputSchema>;
 
