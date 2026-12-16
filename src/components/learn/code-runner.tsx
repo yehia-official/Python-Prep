@@ -50,7 +50,7 @@ export function CodeRunner({
         onChange={(e) => setCode(e.target.value)}
         placeholder={runnerDict.placeholder}
         className="font-code text-sm h-64 bg-muted"
-        disabled={isPending || Boolean(codeInputError)}
+        disabled={isPending}
         maxLength={MAX_AI_CODE_LENGTH}
         dir="ltr"
       />
@@ -61,7 +61,7 @@ export function CodeRunner({
         )}
       </div>
       <div className='flex gap-2'>
-        <Button onClick={onRunCode} disabled={isPending}>
+        <Button onClick={onRunCode} disabled={isPending || Boolean(codeInputError)}>
           {isExecuting ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
@@ -69,7 +69,7 @@ export function CodeRunner({
           )}
           {runnerDict.run}
         </Button>
-        <Button onClick={onExplainCode} disabled={isPending} variant="secondary">
+        <Button onClick={onExplainCode} disabled={isPending || Boolean(codeInputError)} variant="secondary">
           {isExplaining ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
