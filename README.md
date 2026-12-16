@@ -170,7 +170,7 @@ npm run build
 After building, run the production smoke test:
 
 ```bash
-npm run start
+npm run start -- --port 3100
 # In another terminal:
 npm run test:smoke
 ```
