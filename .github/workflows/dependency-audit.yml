@@ -23,7 +23,7 @@ jobs:
           node-version: 22
 
       - name: Apply compatible security fixes only
-        run: npm audit fix
+        run: npm audit fix || true
 
       - name: Report remaining advisories
         shell: bash
@@ -87,7 +87,7 @@ jobs:
           fi
 
       - name: Commit compatible dependency updates
-        if: always()
+        if: success()
         env:
           BRANCH_NAME: ${{ github.head_ref }}
         run: |
