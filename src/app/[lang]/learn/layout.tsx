@@ -12,7 +12,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
 import { Suspense } from "react";
-import { Locale } from "@/i18n.config";
+import { isLocale } from "@/i18n.config";
+import type { Locale } from "@/i18n.config";
+import { notFound } from "next/navigation";
 import { getDictionary } from "@/lib/dictionaries";
 import { ThemeToggle } from "@/components/theme-toggle";
 import LocaleSwitcher from "@/components/locale-switcher";
@@ -22,9 +24,11 @@ export default async function LearnLayout({
   params,
 }: {
   children: React.ReactNode;
-  params: Promise<{ lang: Locale }>;
+  params: Promise<{ lang: string }>;
 }) {
-  const { lang } = await params;
+  const { lang: routeLang } = await params;
+  if (!isLocale(routeLang)) notFound();
+  const lang: Locale = routeLang;
   const dict = await getDictionary(lang);
 
   return (
