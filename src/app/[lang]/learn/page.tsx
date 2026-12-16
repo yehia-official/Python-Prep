@@ -2,9 +2,10 @@
 import { Suspense } from 'react';
 import { getFlatCurriculum, getCurriculum } from '@/lib/curriculum';
 import { LessonView } from '@/components/learn/lesson-view';
-import { redirect } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Locale } from '@/i18n.config';
+import { isLocale } from '@/i18n.config';
+import type { Locale } from '@/i18n.config';
 import { getDictionary } from '@/lib/dictionaries';
 
 async function LearnPageContent({ lessonId, lang }: { lessonId?: string, lang: Locale }) {
@@ -32,13 +33,15 @@ export default async function LearnPage({
   params,
   searchParams,
 }: {
-  params: Promise<{ lang: Locale }>;
+  params: Promise<{ lang: string }>;
   searchParams?: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-  const [{ lang }, resolvedSearchParams] = await Promise.all([
+  const [{ lang: routeLang }, resolvedSearchParams] = await Promise.all([
     params,
     searchParams ?? Promise.resolve(undefined),
   ]);
+  if (!isLocale(routeLang)) notFound();
+  const lang = routeLang;
   const lessonParam = resolvedSearchParams?.lesson;
   const lessonId = Array.isArray(lessonParam) ? lessonParam[0] : lessonParam;
 
