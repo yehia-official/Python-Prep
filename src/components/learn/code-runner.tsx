@@ -8,6 +8,7 @@ import { Play, Loader2, Lightbulb } from 'lucide-react';
 import { handleRunCode, handleExplainCode } from '@/app/actions';
 import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
 import dict from '@/locales/en.json';
+import {getCodeInputError, MAX_AI_CODE_LENGTH} from '@/lib/ai-input-validation.mjs';
 
 export function CodeRunner({ 
   initialCode
@@ -22,6 +23,7 @@ export function CodeRunner({
 
   const isPending = isExecuting || isExplaining;
   const runnerDict = dict.codeRunner;
+  const codeInputError = getCodeInputError(code);
 
   const onRunCode = () => {
     setOutput('');
@@ -48,9 +50,16 @@ export function CodeRunner({
         onChange={(e) => setCode(e.target.value)}
         placeholder={runnerDict.placeholder}
         className="font-code text-sm h-64 bg-muted"
-        disabled={isPending}
+        disabled={isPending || Boolean(codeInputError)}
+        maxLength={MAX_AI_CODE_LENGTH}
         dir="ltr"
       />
+      <div className="flex items-center justify-between text-xs text-muted-foreground" dir="ltr">
+        <span>{code.length.toLocaleString()} / {MAX_AI_CODE_LENGTH.toLocaleString()}</span>
+        {codeInputError && code.length > 0 && (
+          <span role="alert" className="text-destructive">{codeInputError}</span>
+        )}
+      </div>
       <div className='flex gap-2'>
         <Button onClick={onRunCode} disabled={isPending}>
           {isExecuting ? (
