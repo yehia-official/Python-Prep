@@ -1,0 +1,57 @@
+name: Temporary npm dependency audit
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/dependency-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Inspect lockfile advisories
+        shell: bash
+        run: |
+          npm audit --json > /tmp/npm-audit.json || true
+          node <<'NODE'
+          const fs = require("node:fs");
+          const report = JSON.parse(fs.readFileSync("/tmp/npm-audit.json", "utf8"));
+          const vulnerabilities = report.vulnerabilities || {};
+          const summary = report.metadata?.vulnerabilities || {};
+          console.log("AUDIT SUMMARY", JSON.stringify(summary));
+          for (const [name, item] of Object.entries(vulnerabilities)) {
+            console.log(JSON.stringify({
+              package: name,
+              severity: item.severity,
+              direct: item.isDirect,
+              affectedRange: item.range,
+              installedPaths: item.nodes,
+              effects: item.effects,
+              fixAvailable: item.fixAvailable,
+              advisories: item.via.map(advisory =>
+                typeof advisory === "string"
+                  ? { dependency: advisory }
+                  : {
+                      source: advisory.source,
+                      title: advisory.title,
+                      url: advisory.url,
+                      range: advisory.range,
+                      severity: advisory.severity,
+                      cvss: advisory.cvss?.score
+                    }
+              )
+            }));
+          }
+          NODE
