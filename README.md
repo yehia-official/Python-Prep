@@ -19,7 +19,12 @@
 
 ---
 
-## Learning Python should feel like making progress, not collecting pages.
+## 
+<p align="center">
+  <img src="assets/readme-hero.svg" alt="Python Prep learning journey" width="100%" />
+</p>
+
+Learning Python should feel like making progress, not collecting pages.
 
 Python Prep is built around a practical loop: study a concept, inspect an example, try a question, and get guidance on what to focus on next.
 
