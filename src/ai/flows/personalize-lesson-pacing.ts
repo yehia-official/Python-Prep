@@ -9,11 +9,14 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {getLessonFeedbackInputError} from '@/lib/ai-input-validation.mjs';
 
 const PersonalizeLessonPacingInputSchema = z.object({
-  quizPerformance: z.number().describe('The user’s quiz performance score (0-100).'),
-  currentPacing: z.string().describe('The current lesson pacing (e.g., slow, medium, fast).'),
+  quizPerformance: z.number().finite().describe('The user’s quiz performance score (0-100).'),
+  currentPacing: z.enum(['slow', 'medium', 'fast']).describe('The current lesson pacing.'),
   lessonTitle: z.string().describe('The title of the current lesson.'),
+}).refine((input) => getLessonFeedbackInputError(input) === null, {
+  message: 'Quiz feedback requires a score from 0 to 100, a supported pace, and a short lesson title.',
 });
 export type PersonalizeLessonPacingInput = z.infer<typeof PersonalizeLessonPacingInputSchema>;
 
