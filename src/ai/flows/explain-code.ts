@@ -9,9 +9,12 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {getCodeInputError} from '@/lib/ai-input-validation.mjs';
 
 const ExplainCodeInputSchema = z.object({
-  code: z.string().describe('The Python code to explain.'),
+  code: z.string().refine((value) => getCodeInputError(value) === null, {
+    message: 'Code must be non-empty and no longer than the configured limit.',
+  }).describe('The Python code to explain.'),
 });
 export type ExplainCodeInput = z.infer<typeof ExplainCodeInputSchema>;
 
