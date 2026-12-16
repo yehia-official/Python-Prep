@@ -9,12 +9,10 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {getCodeInputError} from '@/lib/ai-input-validation.mjs';
+import {getCodeInputError, MAX_AI_CODE_LENGTH} from '@/lib/ai-input-validation.mjs';
 
 const ExplainCodeInputSchema = z.object({
-  code: z.string().refine((value) => getCodeInputError(value) === null, {
-    message: 'Code must be non-empty and no longer than the configured limit.',
-  }).describe('The Python code to explain.'),
+  code: z.string().min(1).max(MAX_AI_CODE_LENGTH).describe('The Python code to explain.'),
 });
 export type ExplainCodeInput = z.infer<typeof ExplainCodeInputSchema>;
 
@@ -24,6 +22,10 @@ const ExplainCodeOutputSchema = z.object({
 export type ExplainCodeOutput = z.infer<typeof ExplainCodeOutputSchema>;
 
 export async function explainCode(input: ExplainCodeInput): Promise<ExplainCodeOutput> {
+  const inputError = getCodeInputError(input?.code);
+  if (inputError) {
+    throw new Error(inputError);
+  }
   return explainCodeFlow(input);
 }
 
