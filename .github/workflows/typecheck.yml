@@ -29,6 +29,9 @@ jobs:
       - name: Validate English and Arabic curriculum data
         run: npm run validate:curriculum
 
+      - name: Test AI input validation boundaries
+        run: npm run test:ai-input
+
       - name: Run TypeScript checks
         run: npm run typecheck
 
