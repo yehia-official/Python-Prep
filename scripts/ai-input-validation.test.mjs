@@ -20,7 +20,7 @@ test("rejects missing, non-text, and whitespace-only code", () => {
 
 test("rejects code above the model-input limit", () => {
   const error = getCodeInputError("x".repeat(MAX_AI_CODE_LENGTH + 1));
-  assert.match(error, new RegExp(String(MAX_AI_CODE_LENGTH)));
+  assert.ok(error.replaceAll(",", "").includes(String(MAX_AI_CODE_LENGTH)));
 });
 
 test("accepts quiz feedback at both score boundaries", () => {
