@@ -7,11 +7,20 @@ import {
 } from "@/ai/flows/personalize-lesson-pacing";
 import { runPythonCode, type RunPythonCodeOutput } from "@/ai/flows/run-python-code";
 import { explainCode, type ExplainCodeOutput } from "@/ai/flows/explain-code";
+import {
+  getCodeInputError,
+  getLessonFeedbackInputError,
+} from "@/lib/ai-input-validation.mjs";
 
 
 export async function handleQuizSubmission(
   input: PersonalizeLessonPacingInput
 ): Promise<PersonalizeLessonPacingOutput> {
+  const inputError = getLessonFeedbackInputError(input);
+  if (inputError) {
+    return { suggestion: inputError };
+  }
+
   try {
     const result = await personalizeLessonPacing(input);
     return result;
@@ -26,6 +35,11 @@ export async function handleQuizSubmission(
 export async function handleRunCode(
   code: string
 ): Promise<RunPythonCodeOutput> {
+  const inputError = getCodeInputError(code);
+  if (inputError) {
+    return { output: inputError };
+  }
+
   try {
     const result = await runPythonCode({ code });
     return result;
@@ -40,6 +54,11 @@ export async function handleRunCode(
 export async function handleExplainCode(
   code: string
 ): Promise<ExplainCodeOutput> {
+  const inputError = getCodeInputError(code);
+  if (inputError) {
+    return { explanation: inputError };
+  }
+
   try {
     const result = await explainCode({ code });
     return result;

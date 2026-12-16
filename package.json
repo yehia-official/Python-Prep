@@ -11,7 +11,8 @@
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
     "validate:curriculum": "node scripts/validate-curriculum.mjs",
-    "test:smoke": "node scripts/smoke-test.mjs"
+    "test:smoke": "node scripts/smoke-test.mjs",
+    "test:ai-input": "node --test scripts/ai-input-validation.test.mjs"
   },
   "dependencies": {
     "@genkit-ai/googleai": "^1.13.0",

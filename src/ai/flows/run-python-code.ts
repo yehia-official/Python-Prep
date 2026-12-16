@@ -9,9 +9,10 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {getCodeInputError, MAX_AI_CODE_LENGTH} from '@/lib/ai-input-validation.mjs';
 
 const RunPythonCodeInputSchema = z.object({
-  code: z.string().describe('The Python code to execute.'),
+  code: z.string().min(1).max(MAX_AI_CODE_LENGTH).describe('The Python code to execute.'),
 });
 export type RunPythonCodeInput = z.infer<typeof RunPythonCodeInputSchema>;
 
@@ -21,6 +22,10 @@ const RunPythonCodeOutputSchema = z.object({
 export type RunPythonCodeOutput = z.infer<typeof RunPythonCodeOutputSchema>;
 
 export async function runPythonCode(input: RunPythonCodeInput): Promise<RunPythonCodeOutput> {
+  const inputError = getCodeInputError(input?.code);
+  if (inputError) {
+    throw new Error(inputError);
+  }
   return runPythonCodeFlow(input);
 }
 

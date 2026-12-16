@@ -9,11 +9,12 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import {getLessonFeedbackInputError, MAX_LESSON_TITLE_LENGTH} from '@/lib/ai-input-validation.mjs';
 
 const PersonalizeLessonPacingInputSchema = z.object({
-  quizPerformance: z.number().describe('The user’s quiz performance score (0-100).'),
-  currentPacing: z.string().describe('The current lesson pacing (e.g., slow, medium, fast).'),
-  lessonTitle: z.string().describe('The title of the current lesson.'),
+  quizPerformance: z.number().finite().min(0).max(100).describe('The user’s quiz performance score (0-100).'),
+  currentPacing: z.enum(['slow', 'medium', 'fast']).describe('The current lesson pacing.'),
+  lessonTitle: z.string().min(1).max(MAX_LESSON_TITLE_LENGTH).describe('The title of the current lesson.'),
 });
 export type PersonalizeLessonPacingInput = z.infer<typeof PersonalizeLessonPacingInputSchema>;
 
@@ -23,6 +24,10 @@ const PersonalizeLessonPacingOutputSchema = z.object({
 export type PersonalizeLessonPacingOutput = z.infer<typeof PersonalizeLessonPacingOutputSchema>;
 
 export async function personalizeLessonPacing(input: PersonalizeLessonPacingInput): Promise<PersonalizeLessonPacingOutput> {
+  const inputError = getLessonFeedbackInputError(input);
+  if (inputError) {
+    throw new Error(inputError);
+  }
   return personalizeLessonPacingFlow(input);
 }
 
